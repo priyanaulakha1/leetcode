@@ -40,22 +40,20 @@ Output: 4
 ## Solution
 
 **Language:** Java  
-**Runtime:** 71 ms (beats 44.04%)  
-**Memory:** 74.2 MB (beats 34.48%)  
-**Submitted:** 2026-12-24T05:28:04.509Z  
+**Runtime:** 31 ms (beats 92.30%)  
+**Memory:** 75.6 MB (beats 14.61%)  
+**Submitted:** 2026-12-24T05:45:36.082Z  
 
 ```java
-class Solution {
-    public int findKthLargest(int[] nums, int k) {
-       PriorityQueue<Integer>
-        pq=new PriorityQueue<>();
-       for(int ele:nums){
-        pq.add(ele);
-        if(pq.size()>k) pq.remove();
-       }
-       return pq.peek();
-    }
+class Solution {
+    public int findKthLargest(int[] nums, int 
+    k) {
+        int n=nums.length;
+        Arrays.sort(nums);
+        return nums[n-k];
+    }
 }
+
 ```
 
 ---
