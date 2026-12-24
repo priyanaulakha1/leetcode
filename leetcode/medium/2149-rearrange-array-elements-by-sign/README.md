@@ -58,27 +58,47 @@ It is not required to do the modifications in-place.
 
 **Language:** Java  
 **Runtime:** 4 ms (beats 70.24%)  
-**Memory:** 176 MB (beats 6.43%)  
-**Submitted:** 2026-12-24T07:04:41.589Z  
+**Memory:** 175 MB (beats 39.70%)  
+**Submitted:** 2026-12-24T07:06:11.936Z  
 
 ```java
+angeArray(int[] nums) {
+//         int[] positive=new int[nums.length/2];
+//         int[] negative=new int[nums.length/2];
+//         int k=0;int l=0;
+//         for(int i=0;i<nums.length;i++){
+//             if(nums[i]>0) positive[k++]=nums[i];
+//             else negative[l++]=nums[i];
+//         }
+//         int[] arr=new int[nums.length];
+//         int m=0;
+//         for(int i=0;i<positive.length;i++){
+//             arr[m++]=positive[i];
+//             arr[m++]=negative[i];
+//         } 
+//         return arr;
+
+//     }
+// }
 class Solution {
     public int[] rearrangeArray(int[] nums) {
-        int[] positive=new int[nums.length/2];
-        int[] negative=new int[nums.length/2];
-        int k=0;int l=0;
-        for(int i=0;i<nums.length;i++){
-            if(nums[i]>0) positive[k++]=nums[i];
-            else negative[l++]=nums[i];
-        }
-        int[] arr=new int[nums.length];
-        int m=0;
-        for(int i=0;i<positive.length;i++){
-            arr[m++]=positive[i];
-            arr[m++]=negative[i];
-        } 
-        return arr;
+        int n = nums.length;
+        int[] arr = new int[n];
 
+        int pos = 0, neg = 1;
+
+        for(int i = 0; i < n; i++) {
+            if(nums[i] > 0) {
+                arr[pos] = nums[i];
+                pos += 2;
+            }
+            else {
+                arr[neg] = nums[i];
+                neg += 2;
+            }
+        }
+
+        return arr;
     }
 }
 ```
