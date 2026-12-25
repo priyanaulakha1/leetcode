@@ -15,6 +15,5 @@ class Solution {
         for(int i=j;i<n-1;i++){
             nums[i]=nums[i+1];
         }
-
-       
     }
+}
