@@ -60,9 +60,9 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Java  
-**Runtime:** 49 ms (beats 7.92%)  
-**Memory:** 46.8 MB (beats 25.08%)  
-**Submitted:** 2026-12-25T12:31:41.189Z  
+**Runtime:** 50 ms (beats 7.09%)  
+**Memory:** 46.4 MB (beats 82.29%)  
+**Submitted:** 2026-12-25T12:32:22.710Z  
 
 ```java
 class Solution {
@@ -70,7 +70,6 @@ class Solution {
         int[] arr=new int[2];
         int k=0;
         for(int i=0;i<nums.length-1;i++){
-            int sum=0;
             for(int j=i+1;j<nums.length;j++){
                 if(nums[i]+nums[j]==target){
                     arr[0]=i;arr[1]=j;
@@ -80,6 +79,9 @@ class Solution {
         return arr;
     }
 }
+
+
+
 ```
 
 ---
