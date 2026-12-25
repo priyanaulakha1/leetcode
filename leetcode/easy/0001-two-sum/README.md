@@ -60,27 +60,40 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Java  
-**Runtime:** 50 ms (beats 7.09%)  
-**Memory:** 46.4 MB (beats 82.29%)  
-**Submitted:** 2026-12-25T12:32:22.710Z  
+**Runtime:** 51 ms (beats 7.09%)  
+**Memory:** 46.5 MB (beats 72.09%)  
+**Submitted:** 2026-12-25T12:32:40.777Z  
 
 ```java
-class Solution {
-    public int[] twoSum(int[] nums, int target) {
-        int[] arr=new int[2];
-        int k=0;
-        for(int i=0;i<nums.length-1;i++){
-            for(int j=i+1;j<nums.length;j++){
-                if(nums[i]+nums[j]==target){
-                    arr[0]=i;arr[1]=j;
-                }
-            }
-        }
-        return arr;
-    }
+//             }
+//         }
+//                 }
+//         for(int i=0;i<nums.length-1;i++){
+//             for(int j=i+1;j<nums.length;j++){
+//                 if(nums[i]+nums[j]==target){
+//                     arr[0]=i;arr[1]=j;
+//         int k=0;
+//         return arr;
+//     }
+// }
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        int n=nums.length;
+        int[] arr=new int[2];
+        int k=0;
+        for(int i=0;i<n-1;i++){
+           for(int j=i+1;j<n;j++){
+            if(nums[i]+nums[j]==target){
+                arr[k]=i;
+                k++;
+                arr[k]=j;
+            }
+           }
+        }
+        return arr; 
+    }
 }
-
-
 
 ```
 
