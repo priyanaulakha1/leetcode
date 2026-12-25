@@ -67,31 +67,25 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 ## Solution
 
 **Language:** Java  
-**Runtime:** 335 ms (beats 4.43%)  
-**Memory:** 45.7 MB (beats 95.89%)  
-**Submitted:** 2026-12-25T12:58:09.502Z  
+**Runtime:** 1 ms (beats 99.70%)  
+**Memory:** 46.1 MB (beats 75.84%)  
+**Submitted:** 2026-12-25T13:35:13.795Z  
 
 ```java
 class Solution {
     public int removeDuplicates(int[] nums) {
-        int n=nums.length;
-        for(int i=0;i<n;i++){
-            for(int j=i+1;j<n;j++){
-                if(nums[i]==nums[j]){
-                    remove(nums,j,n);
-                    n--;j--;
-                }
+        int i = 0;
+
+        for(int j = 1; j < nums.length; j++) {
+            if(nums[i] != nums[j]) {
+                i++;
+                nums[i] = nums[j];
             }
         }
-        return n;
-    }
-    public static void remove(int[] nums,int j,int n){
-        for(int i=j;i<n-1;i++){
-            nums[i]=nums[i+1];
-        }
+
+        return i + 1;
     }
 }
-
 ```
 
 ---
