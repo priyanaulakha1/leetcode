@@ -67,9 +67,9 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-25T12:58:04.648Z  
+**Runtime:** 335 ms (beats 4.43%)  
+**Memory:** 45.7 MB (beats 95.89%)  
+**Submitted:** 2026-12-25T12:58:09.502Z  
 
 ```java
 class Solution {
@@ -89,9 +89,8 @@ class Solution {
         for(int i=j;i<n-1;i++){
             nums[i]=nums[i+1];
         }
-
-       
     }
+}
 
 ```
 
