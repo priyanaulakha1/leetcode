@@ -43,36 +43,43 @@ Output: [4,9,9,49,121]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 10 ms (beats 38.64%)  
-**Memory:** 48.2 MB (beats 12.39%)  
-**Submitted:** 2026-12-26T08:21:17.765Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 46.6 MB (beats 83.14%)  
+**Submitted:** 2026-12-26T08:28:40.205Z  
 
 ```java
+on {
+//     public int[] sortedSquares(int[] nums) {
+//         int n = nums.length;
+//         int[] arr = new int[n];
+//         int k = 0;
+//         for(int i = 0; i < n; i++) {
+//             arr[k] = nums[i] * nums[i];
+//             k++;
+//         }
+//         Arrays.sort(arr);
+
+//         return arr;
+//     }
+// }
+
+
 class Solution {
     public int[] sortedSquares(int[] nums) {
-        int n = nums.length;
-        int[] arr = new int[n];
-        int k = 0;
-        for(int i = 0; i < n; i++) {
-            arr[k] = nums[i] * nums[i];
-            k++;
+        int n=nums.length;
+        int[] arr=new int[n];
+        int i=0;int j=n-1;int k=n-1;
+        while(i<=j){
+            if(Math.abs(nums[i])>Math.abs(nums[j])){
+                arr[k]=nums[i]*nums[i];
+                i++;
+            }
+            else{
+                arr[k]=nums[j]*nums[j];
+                j--;
+            }
+            k--;
         }
-        Arrays.sort(arr);
-        // for(int i = 0; i < n - 1; i++) {
-        //     int swaps = 0;
-        //     for(int j = 0; j < n - 1 - i; j++) {   // j++
-        //         if(arr[j] > arr[j + 1]) {
-        //             int temp = arr[j];
-        //             arr[j] = arr[j + 1];
-        //             arr[j + 1] = temp;
-        //             swaps++;
-        //         }
-        //     }
-        //     if(swaps == 0) {
-        //         break;
-        //     }
-        // }
-
         return arr;
     }
 }
