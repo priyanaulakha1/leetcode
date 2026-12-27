@@ -49,8 +49,8 @@ Output: [1]
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.1 MB (beats 17.70%)  
-**Submitted:** 2026-12-27T13:11:54.710Z  
+**Memory:** 42.9 MB (beats 70.00%)  
+**Submitted:** 2026-12-27T13:34:47.394Z  
 
 ```java
 /**
@@ -63,23 +63,40 @@ Output: [1]
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+// class Solution {
+//     public ListNode removeNthFromEnd(ListNode head, int n) {
+//         int length=0;
+//         ListNode temp=head;
+//         while(temp!=null){
+//             temp=temp.next ;
+//             length++;
+//         }
+//         temp=head;
+//         if(length==1) return null;
+//         if(n==length){
+//             head=head.next;
+//         }
+//         for(int i=0;i<length-n-1;i++){
+//             temp=temp.next;
+//         }
+//         temp.next=temp.next.next;
+//         return head;
+//     }
+// }
+
+// with slow fast pointer
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        int length=0;
-        ListNode temp=head;
-        while(temp!=null){
-            temp=temp.next ;
-            length++;
+        ListNode slow = head;ListNode fast = head;
+        for(int i=1; i<=n; i++){
+            fast = fast.next;
         }
-        temp=head;
-        if(length==1) return null;
-        if(n==length){
-            head=head.next;
+        if(fast == null) return head.next;
+        while(fast.next != null){
+            slow = slow.next;
+            fast = fast.next;
         }
-        for(int i=0;i<length-n-1;i++){
-            temp=temp.next;
-        }
-        temp.next=temp.next.next;
+        slow.next = slow.next.next;
         return head;
     }
 }
