@@ -50,29 +50,46 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42.7 MB (beats 91.75%)  
-**Submitted:** 2026-12-27T12:21:43.146Z  
+**Memory:** 42.9 MB (beats 71.01%)  
+**Submitted:** 2026-12-27T13:00:13.511Z  
 
 ```java
-class Solution {
-    public void sortColors(int[] nums) {
-        int red=0;int white=0;int blue=0;
-        for(int i=0;i<nums.length;i++){
-            if(nums[i]==0) red++;
-            else if(nums[i]==1) white++;
-            else blue++;
-        }
-        for(int i=0;i<red;i++){
-            nums[i]=0;
-        }
-        for(int i=red;i<red+white;i++){
-            nums[i]=1;
-        }
-        for(int i=red+white;i<nums.length;i++){
-            nums[i]=2;
-        }
-    }
-}
+void sortColors(int[] nums) {
+//         int red=0;int white=0;int blue=0;
+//         for(int i=0;i<nums.length;i++){
+//             if(nums[i]==0) red++;
+//             else if(nums[i]==1) white++;
+//             else blue++;
+//         }
+//         for(int i=0;i<red;i++){
+//             nums[i]=0;
+//         }
+//         for(int i=red;i<red+white;i++){
+//             nums[i]=1;
+//         }
+//         for(int i=red+white;i<nums.length;i++){
+//             nums[i]=2;
+//         }
+//     }
+// }
+
+//  using two pointers
+class Solution{
+    public void sortColors(int[] nums){
+        int i=0;int k=0;int j=nums.length-1;
+        while(k<=j){
+            if(nums[k]==1){
+                k++;
+            }
+            else if( nums[k]==2){
+                int temp=nums[k];
+                nums[k]=nums[j];
+                nums[j]=temp;
+                j--;
+                // we didnt increse k because we dont know after swapping whwther at k it is 0 0r 1;
+            }
+            else {
+     
 ```
 
 ---
