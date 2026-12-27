@@ -50,23 +50,28 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.2 MB (beats 18.04%)  
-**Submitted:** 2026-12-24T06:04:17.132Z  
+**Memory:** 42.7 MB (beats 91.75%)  
+**Submitted:** 2026-12-27T12:21:43.146Z  
 
 ```java
 class Solution {
     public void sortColors(int[] nums) {
-        int n=nums.length;
-        int zeroes=0;int ones=0;int twos=0;
-        for(int i=0;i<n;i++){
-         if(nums[i]==0) zeroes++;
-         else if(nums[i]==1) ones++;
-         else twos++;
-        }   
-        for(int i=0;i<zeroes;i++) nums[i]=0;
-        for(int i=zeroes;i<zeroes+ones;i++) nums[i]=1;
-        for(int i=zeroes+ones;i<n;i++) nums[i]=2; 
+        int red=0;int white=0;int blue=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]==0) red++;
+            else if(nums[i]==1) white++;
+            else blue++;
         }
+        for(int i=0;i<red;i++){
+            nums[i]=0;
+        }
+        for(int i=red;i<red+white;i++){
+            nums[i]=1;
+        }
+        for(int i=red+white;i<nums.length;i++){
+            nums[i]=2;
+        }
+    }
 }
 ```
 
