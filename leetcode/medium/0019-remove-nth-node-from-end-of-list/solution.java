@@ -8,23 +8,40 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+// class Solution {
+//     public ListNode removeNthFromEnd(ListNode head, int n) {
+//         int length=0;
+//         ListNode temp=head;
+//         while(temp!=null){
+//             temp=temp.next ;
+//             length++;
+//         }
+//         temp=head;
+//         if(length==1) return null;
+//         if(n==length){
+//             head=head.next;
+//         }
+//         for(int i=0;i<length-n-1;i++){
+//             temp=temp.next;
+//         }
+//         temp.next=temp.next.next;
+//         return head;
+//     }
+// }
+
+// with slow fast pointer
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        int length=0;
-        ListNode temp=head;
-        while(temp!=null){
-            temp=temp.next ;
-            length++;
+        ListNode slow = head;ListNode fast = head;
+        for(int i=1; i<=n; i++){
+            fast = fast.next;
         }
-        temp=head;
-        if(length==1) return null;
-        if(n==length){
-            head=head.next;
+        if(fast == null) return head.next;
+        while(fast.next != null){
+            slow = slow.next;
+            fast = fast.next;
         }
-        for(int i=0;i<length-n-1;i++){
-            temp=temp.next;
-        }
-        temp.next=temp.next.next;
+        slow.next = slow.next.next;
         return head;
     }
 }
