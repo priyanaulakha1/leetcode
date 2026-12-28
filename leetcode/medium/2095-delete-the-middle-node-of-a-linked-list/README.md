@@ -56,9 +56,9 @@ Node 0 with value 2 is the only node remaining after removing node 1.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 99.69%)  
-**Memory:** 202 MB (beats 73.90%)  
-**Submitted:** 2026-12-28T12:09:38.400Z  
+**Runtime:** 4 ms (beats 37.67%)  
+**Memory:** 202.3 MB (beats 19.15%)  
+**Submitted:** 2026-12-28T12:15:09.875Z  
 
 ```java
 /**
@@ -72,23 +72,44 @@ Node 0 with value 2 is the only node remaining after removing node 1.
  * }
  */
 
+// slow point approach 
+// tc-->o(n)
+// class Solution {
+//     public ListNode deleteMiddle(ListNode head) {
+//         if(head == null || head.next == null) {
+//             return null;
+//         }
+//         ListNode slow = head;
+//         ListNode fast = head;
+//         ListNode prev = null;
+//         while(fast != null && fast.next != null) {
+//             prev = slow;
+//             slow = slow.next;
+//             fast = fast.next.next;
+//         }
+//         prev.next = slow.next;
+//         return head;
+//     }
+// }
+
 class Solution {
     public ListNode deleteMiddle(ListNode head) {
-        if(head == null || head.next == null) {
-            return null;
+        if(head==null || head.next==null) return null;
+        int length=0;
+        ListNode temp=head;
+        while(temp!=null){
+            temp=temp.next;
+            length++;
         }
-        ListNode slow = head;
-        ListNode fast = head;
-        ListNode prev = null;
-        while(fast != null && fast.next != null) {
-            prev = slow;
-            slow = slow.next;
-            fast = fast.next.next;
+        temp=head;
+        for(int i=1;i<length/2;i++){
+            temp=temp.next;
         }
-        prev.next = slow.next;
+        temp.next=temp.next.next;
         return head;
     }
 }
+
 
 ```
 
