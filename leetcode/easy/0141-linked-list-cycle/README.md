@@ -54,9 +54,9 @@ Explanation: There is no cycle in the linked list.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 46.2 MB (beats 68.88%)  
-**Submitted:** 2026-12-28T12:20:09.193Z  
+**Runtime:** 7 ms (beats 8.30%)  
+**Memory:** 45.7 MB (beats 97.85%)  
+**Submitted:** 2026-12-28T12:30:24.808Z  
 
 ```java
 /**
@@ -70,18 +70,35 @@ Explanation: There is no cycle in the linked list.
  *     }
  * }
  */
+// public class Solution {
+//     public boolean hasCycle(ListNode head) {
+//         ListNode slow=head;
+//         ListNode fast=head;
+//         while(fast!=null && fast.next!=null){
+//             slow=slow.next;
+//             fast=fast.next.next;
+//             if(slow==fast) return true;
+//         }
+//         return false;
+//     }
+// }
+
+
 public class Solution {
     public boolean hasCycle(ListNode head) {
-        ListNode slow=head;
-        ListNode fast=head;
-        while(fast!=null && fast.next!=null){
-            slow=slow.next;
-            fast=fast.next.next;
-            if(slow==fast) return true;
+        HashSet<ListNode> set = new HashSet<>();
+        ListNode temp = head;
+        while(temp != null) {
+            if(set.contains(temp)) {
+                return true;
+            }
+            set.add(temp);
+            temp = temp.next;
         }
         return false;
     }
 }
+
 ```
 
 ---
