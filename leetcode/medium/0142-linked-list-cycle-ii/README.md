@@ -54,9 +54,9 @@ Explanation: There is no cycle in the linked list.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 23.70%)  
-**Memory:** 46.3 MB (beats 14.65%)  
-**Submitted:** 2026-12-28T13:30:52.868Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 46.2 MB (beats 29.70%)  
+**Submitted:** 2026-12-28T13:40:28.613Z  
 
 ```java
 /**
@@ -70,25 +70,63 @@ Explanation: There is no cycle in the linked list.
  *     }
  * }
  */
+// public class Solution {
+//     public ListNode detectCycle(ListNode head) {
+//         if(head==null) return null;
+//         ListNode slow=head;
+//         ListNode fast=head;
+//         while(fast!=null && fast.next!=null){
+//             slow=slow.next;
+//             fast=fast.next.next;
+//             if(slow==fast){
+//                 ListNode n1=head;
+//                 ListNode n2=slow;
+//                 while(n1!=n2){
+//                     n1=n1.next;
+//                     n2=n2.next;
+//                 }
+//                 return n1;
+//             }
+//         }
+//         return null;
+//     }
+// }
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-        if(head==null) return null;
-        ListNode slow=head;
-        ListNode fast=head;
-        while(fast!=null && fast.next!=null){
-            slow=slow.next;
-            fast=fast.next.next;
-            if(slow==fast){
-                ListNode n1=head;
-                ListNode n2=slow;
-                while(n1!=n2){
-                    n1=n1.next;
-                    n2=n2.next;
-                }
-                return n1;
+        if(head == null || head.next == null) return null;
+        // Step 1: Detect cycle using slow and fast pointers
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow == fast) {
+                break;
             }
         }
-        return null;
+        // Step 2: If no cycle exists
+        if(fast == null || fast.next == null) return null;
+        // Step 3: Find the starting node of the cycle
+        ListNode n1 = head;
+        ListNode n2 = slow;
+        while(n1 != n2) {
+            n1 = n1.next;
+            n2 = n2.next;
+        }
+        return n1;
     }
 }
 ```
