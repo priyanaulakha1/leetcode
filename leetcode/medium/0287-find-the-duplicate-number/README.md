@@ -56,24 +56,19 @@ Output: 3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-29T06:04:07.019Z  
+**Runtime:** 21 ms (beats 34.14%)  
+**Memory:** 91.5 MB (beats 10.20%)  
+**Submitted:** 2026-12-29T06:04:11.938Z  
 
 ```java
 class Solution {
     public int findDuplicate(int[] nums) {
-        int min=Integer.MAX_VALUE;
-        int max=Integer.MIN_VALUE;
-        int sum=0;
+        HashSet<Integer> set=new HashSet<>();
         for(int i=0;i<nums.length;i++){
-            min=Math.min(min,nums[i]);
-            max=Math.max(max,nums[i]);
-            sum+=nums[i];
+            if(set.contains(nums[i])) return nums[i];
+            else set.add(nums[i]);
         }
-        if(max==min) return max;
-        int sum1=max*(max+1)/2;
-        return sum-sum1;
+        return -1;
     }
 }
 ```
