@@ -26,9 +26,9 @@ Explanation: After dividing linked list into 2 parts, the first part contains 10
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1.2 s  
+**Runtime:** 1.27 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-29T04:34:21.065Z  
+**Submitted:** 2026-12-29T04:39:38.705Z  
 
 ```java
 /* Circular Linked List Node Structure
@@ -43,33 +43,57 @@ class Node {
 }
 */
 
+// class Solution {
+//     public ArrayList<Node> splitList(Node head) {
+//         Node temp=head;
+//         while(temp.next!=head){
+//             temp=temp.next;
+//         }
+//         temp.next=null;
+        
+//         Node slow=head;
+//         Node fast=head;
+//         while(fast.next!=null && fast.next.next!=null){
+//             slow=slow.next;
+//             fast=fast.next.next;
+//         }
+//         Node curr=slow.next;
+//         slow.next=head;
+//         Node temp1=curr;
+//         while(temp1.next!=null){
+//             temp1=temp1.next;
+//         }
+//         temp1.next=curr;
+//         return new ArrayList<>(Arrays.asList(head,curr));
+        
+        
+        
+//     }
+// }
+
+
 class Solution {
     public ArrayList<Node> splitList(Node head) {
-        Node temp=head;
-        while(temp.next!=head){
-            temp=temp.next;
-        }
-        temp.next=null;
-        
-        Node slow=head;
-        Node fast=head;
-        while(fast.next!=null && fast.next.next!=null){
+        Node slow=head;Node fast=head;
+        while(fast.next!=head && fast.next.next!=head){
             slow=slow.next;
             fast=fast.next.next;
         }
-        Node curr=slow.next;
-        slow.next=head;
-        Node temp1=curr;
-        while(temp1.next!=null){
-            temp1=temp1.next;
+        if(fast.next.next==head){
+            fast=fast.next;
         }
-        temp1.next=curr;
-        return new ArrayList<>(Arrays.asList(head,curr));
-        
+        Node curr=slow.next;
+        fast.next=curr;
+        slow.next=head;
+        return new ArrayList<Node>(Arrays.asList(head,curr));
         
         
     }
 }
+
+
+
+
 
 ```
 
