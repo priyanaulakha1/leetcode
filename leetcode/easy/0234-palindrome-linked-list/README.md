@@ -38,9 +38,9 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 7 ms (beats 28.86%)  
-**Memory:** 108.9 MB (beats 5.05%)  
-**Submitted:** 2026-12-30T11:21:11.529Z  
+**Runtime:** 4 ms (beats 73.48%)  
+**Memory:** 94.1 MB (beats 43.71%)  
+**Submitted:** 2026-12-30T13:55:52.479Z  
 
 ```java
 /**
@@ -74,41 +74,70 @@ Output: false
 
 
 
+// class Solution{
+//     public boolean isPalindrome(ListNode head){
+//         ListNode copy = new ListNode(0);
+//         ListNode temp = copy;
+//         ListNode curr = head;
+
+//         // Create a copy of original list
+//         while(curr != null) {
+//             temp.next = new ListNode(curr.val);
+//             temp = temp.next;
+//             curr = curr.next;
+//         }
+
+//         ListNode prev=null;
+//         curr=head;
+//         ListNode forw=null;
+//         while(curr!=null){
+//             forw=curr.next;
+//             curr.next=prev;
+//             prev=curr;
+//             curr=forw;
+//         }
+//         ListNode first = copy.next;
+//         ListNode second = prev;
+
+//         while(first != null) {
+//             if(first.val != second.val) return false;
+
+//             first = first.next;
+//             second = second.next;
+//         }
+
+//         return true;
+        
+        
+//     }
+// }
+
+
+
 class Solution{
     public boolean isPalindrome(ListNode head){
-        ListNode copy = new ListNode(0);
-        ListNode temp = copy;
-        ListNode curr = head;
-
-        // Create a copy of original list
-        while(curr != null) {
-            temp.next = new ListNode(curr.val);
-            temp = temp.next;
-            curr = curr.next;
+        if(head == null || head.next == null) return true;
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast.next!=null && fast.next.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
         }
-
-        ListNode prev=null;
-        curr=head;
-        ListNode forw=null;
+        ListNode curr=slow.next;
+        ListNode prev=null;ListNode forw=null;
         while(curr!=null){
             forw=curr.next;
             curr.next=prev;
             prev=curr;
             curr=forw;
         }
-        ListNode first = copy.next;
-        ListNode second = prev;
-
-        while(first != null) {
-            if(first.val != second.val) return false;
-
-            first = first.next;
-            second = second.next;
+        ListNode temp=head;
+        while(prev!=null){
+            if(prev.val!=temp.val) return false;
+             prev=prev.next;
+             temp=temp.next;
         }
-
         return true;
-        
-        
     }
 }
 ```
