@@ -53,33 +53,46 @@ We return 0 because no subarrays meet the conditions.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 69 ms (beats 5.14%)  
-**Memory:** 98.4 MB (beats 45.56%)  
-**Submitted:** 2026-12-26T03:54:07.583Z  
+**Runtime:** 82 ms (beats 5.45%)  
+**Memory:** 105.4 MB (beats 5.01%)  
+**Submitted:** 2027-01-01T08:00:17.447Z  
 
 ```java
-class Solution {
-    public long maximumSubarraySum(int[] nums, int k) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-        long sum = 0;
-        long res = 0;
-        for(int i = 0; i < nums.length; i++) {
-            sum += nums[i];
-            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
-            if(i >= k) {
-                sum -= nums[i-k];
-                map.put(nums[i-k], map.get(nums[i-k]) - 1);
-                if(map.get(nums[i-k]) == 0) {
-                    map.remove(nums[i-k]);
-                }
+nums[i];
+            if (count.get(nums[i]) > 1) {
+                dup=dup+1;
+            }
+        }
+        if (dup == 0) {
+            max = Math.max(sum, max);
+        }
+
+        // Sliding window
+        for (int i = k; i < n; i++) {
+
+            // Add incoming element
+            if (!count.containsKey(nums[i])) {
+                count.put(nums[i], 0);
             }
 
-            if(i >= k-1 && map.size() == k) {
-                res = Math.max(res, sum);
+            count.put(nums[i], count.get(nums[i]) + 1);
+            if (count.get(nums[i]) > 1) {
+                dup=dup+1;
+            }
+            sum += nums[i];
+            // Remove outgoing element
+            if (count.get(nums[i-k]) >1) {
+                dup--;
+            }
+
+            count.put(nums[i-k], count.get(nums[i-k]) - 1);
+            sum -= nums[i-k];
+            if (dup == 0) {
+                max = Math.max(max, sum);
             }
         }
 
-        return res;
+        return max;
     }
 }
 ```
