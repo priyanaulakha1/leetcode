@@ -40,26 +40,32 @@ Output: 5.00000
 ## Solution
 
 **Language:** Java  
-**Runtime:** 5 ms (beats 34.24%)  
-**Memory:** 69.8 MB (beats 12.46%)  
-**Submitted:** 2027-01-01T14:02:48.979Z  
+**Runtime:** 0 ms  
+**Memory:** 45.1 MB  
+**Submitted:** 2027-01-01T15:46:40.349Z  
 
 ```java
+th.max(maxavg, avg);
+//         }
+
+//         return maxavg;
+//     }
+// }
+
+
 
 class Solution {
     public double findMaxAverage(int[] nums, int k) {
-        double sum = 0;
-        for(int i=0; i<k; i++){
-            sum += nums[i];
-        }
-        double maxavg = sum/k;
-        for(int i=k; i<nums.length; i++){
-            sum += nums[i];
-            sum -= nums[i-k];
+        int n = nums.length;
+        double maxavg = Double.NEGATIVE_INFINITY;
+        for(int i = 0; i <= n-k; i++){
+            double sum = 0;
+            for(int j = i; j < i+k; j++){
+                sum += nums[j];
+            }
             double avg = sum/k;
-            maxavg = Math.max(maxavg, avg);
+            maxavg = Math.max(avg, maxavg);
         }
-
         return maxavg;
     }
 }
