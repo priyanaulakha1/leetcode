@@ -45,38 +45,37 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.5 MB  
-**Submitted:** 2027-01-01T11:54:50.516Z  
+**Runtime:** 33 ms (beats 36.98%)  
+**Memory:** 105 MB (beats 69.19%)  
+**Submitted:** 2027-01-01T13:40:19.854Z  
 
 ```java
- j < nums.length; j++) {
-//                 if(nums[i] == nums[j]) {
-//                     if(j-i <= k) return true;
-//                 }
-//             }
-//         }
-//         return false;
-//     }
-// }
+//                     if(j-i <= k) return true;
+//                 }
+//             }
+//         }
+//         return false;
+//     }
+// }
 
 
-class Solution {
-    public boolean containsNearbyDuplicate(int[] nums, int k) {
-        HashSet<Integer> set = new HashSet<>();
-        for (int i = 0; i < nums.length; i++) {
-            if (set.contains(nums[i])) {
-                return true;
-            }
-            set.add(nums[i]);
-            if (set.size() > k) {
-                set.remove(nums[i-k]);
-            }
-        }
+class Solution {
+    public boolean containsNearbyDuplicate(int[] nums, int k) {
+        HashSet<Integer> set = new HashSet<>();
+        for (int i = 0; i < nums.length; i++) {
+            if (set.contains(nums[i])) {
+                return true;
+            }
+            set.add(nums[i]);
+            if (set.size() > k) {
+                set.remove(nums[i-k]);
+            }
+        }
 
-        return false;
-    }
+        return false;
+    }
 }
+
 ```
 
 ---
