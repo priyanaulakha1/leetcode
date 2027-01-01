@@ -1,24 +1,37 @@
-class Solution {
-    public long maximumSubarraySum(int[] nums, int k) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-        long sum = 0;
-        long res = 0;
-        for(int i = 0; i < nums.length; i++) {
-            sum += nums[i];
-            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
-            if(i >= k) {
-                sum -= nums[i-k];
-                map.put(nums[i-k], map.get(nums[i-k]) - 1);
-                if(map.get(nums[i-k]) == 0) {
-                    map.remove(nums[i-k]);
-                }
+nums[i];
+            if (count.get(nums[i]) > 1) {
+                dup=dup+1;
+            }
+        }
+        if (dup == 0) {
+            max = Math.max(sum, max);
+        }
+
+        // Sliding window
+        for (int i = k; i < n; i++) {
+
+            // Add incoming element
+            if (!count.containsKey(nums[i])) {
+                count.put(nums[i], 0);
             }
 
-            if(i >= k-1 && map.size() == k) {
-                res = Math.max(res, sum);
+            count.put(nums[i], count.get(nums[i]) + 1);
+            if (count.get(nums[i]) > 1) {
+                dup=dup+1;
+            }
+            sum += nums[i];
+            // Remove outgoing element
+            if (count.get(nums[i-k]) >1) {
+                dup--;
+            }
+
+            count.put(nums[i-k], count.get(nums[i-k]) - 1);
+            sum -= nums[i-k];
+            if (dup == 0) {
+                max = Math.max(max, sum);
             }
         }
 
-        return res;
+        return max;
     }
 }
