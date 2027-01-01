@@ -1,18 +1,24 @@
+th.max(maxavg, avg);
+//         }
+
+//         return maxavg;
+//     }
+// }
+
+
 
 class Solution {
     public double findMaxAverage(int[] nums, int k) {
-        double sum = 0;
-        for(int i=0; i<k; i++){
-            sum += nums[i];
-        }
-        double maxavg = sum/k;
-        for(int i=k; i<nums.length; i++){
-            sum += nums[i];
-            sum -= nums[i-k];
+        int n = nums.length;
+        double maxavg = Double.NEGATIVE_INFINITY;
+        for(int i = 0; i <= n-k; i++){
+            double sum = 0;
+            for(int j = i; j < i+k; j++){
+                sum += nums[j];
+            }
             double avg = sum/k;
-            maxavg = Math.max(maxavg, avg);
+            maxavg = Math.max(avg, maxavg);
         }
-
         return maxavg;
     }
 }
