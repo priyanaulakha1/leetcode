@@ -45,20 +45,35 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 33 ms (beats 36.98%)  
-**Memory:** 128.6 MB (beats 5.24%)  
-**Submitted:** 2027-01-01T11:22:06.427Z  
+**Runtime:** 0 ms  
+**Memory:** 42.5 MB  
+**Submitted:** 2027-01-01T11:54:50.516Z  
 
 ```java
+ j < nums.length; j++) {
+//                 if(nums[i] == nums[j]) {
+//                     if(j-i <= k) return true;
+//                 }
+//             }
+//         }
+//         return false;
+//     }
+// }
+
+
 class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
-        HashMap<Integer, Integer> map=new HashMap<>();
-        for(int i=0;i<nums.length;i++){
-            if(map.containsKey(nums[i])){
-                if(i-map.get(nums[i])<=k) return true;
+        HashSet<Integer> set = new HashSet<>();
+        for (int i = 0; i < nums.length; i++) {
+            if (set.contains(nums[i])) {
+                return true;
             }
-            map.put(nums[i],i);
+            set.add(nums[i]);
+            if (set.size() > k) {
+                set.remove(nums[i-k]);
+            }
         }
+
         return false;
     }
 }
