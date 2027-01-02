@@ -48,12 +48,19 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** Java  
-**Runtime:** 68 ms (beats 37.33%)  
-**Memory:** 47.1 MB (beats 91.15%)  
-**Submitted:** 2027-01-02T04:20:20.698Z  
+**Runtime:** 70 ms (beats 26.92%)  
+**Memory:** 47.3 MB (beats 58.87%)  
+**Submitted:** 2027-01-02T05:13:55.543Z  
 
 ```java
-              }
+gthOfLongestSubstring(String s) {
+//         int length = 0;
+//         for(int i = 0; i < s.length(); i++) {
+//             Set<Character> set = new HashSet<>();
+//             for(int j = i; j < s.length(); j++) {
+//                 if(set.contains(s.charAt(j))) {
+//                     break;
+//                 }
 //                 set.add(s.charAt(j));
 //                 length = Math.max(length, j-i+1);
 //             }
